@@ -1,0 +1,62 @@
+[package]
+name = "benshi"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+authors = ["John Ky <newhoggy@gmail.com>"]
+license = "BSD-3-Clause"
+description = "Fetch transcripts and captions from YouTube, from the command line and MCP."
+repository = "https://github.com/rust-works/benshi"
+readme = "README.md"
+keywords = ["youtube", "transcript", "captions", "subtitles", "mcp"]
+categories = ["command-line-utilities", "multimedia::video"]
+
+[dependencies]
+anyhow = "1.0"
+async-trait = "0.1"
+clap = { version = "4.6", features = ["derive", "color"] }
+futures = "0.3"
+# No time-zone database (nothing reads the local zone) and no `serde` feature:
+# every serialized timestamp goes through `crate::time`, which pins the format.
+jiff = { version = "1", default-features = false, features = ["std"] }
+regex = "1.12"
+reqwest = { version = "0.13", features = ["json"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_norway = "0.9"
+thiserror = "2.0"
+tokio = { version = "1.52", features = ["macros", "rt-multi-thread", "sync"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+url = "2.5"
+
+rmcp = { version = "3.12", default-features = false, features = ["macros", "server", "transport-io"], optional = true }
+schemars = { version = "1.2", optional = true }
+
+[dev-dependencies]
+tempfile = "3.27"
+wiremock = "0.6"
+
+[features]
+mcp = ["dep:rmcp", "dep:schemars"]
+
+[[bin]]
+name = "benshi"
+path = "src/main.rs"
+
+[[bin]]
+name = "benshi-mcp"
+path = "src/mcp_server.rs"
+required-features = ["mcp"]
+
+[lints.rust]
+unsafe_code = "forbid"
+# `online_tests` gates tests that hit youtube.com. It is a cfg rather than a
+# cargo feature so `--all-features` does not enable it. Run them with
+# `RUSTFLAGS='--cfg online_tests' cargo test online_`.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(online_tests)'] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
