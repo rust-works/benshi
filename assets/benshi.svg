@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>benshi</title>
+  <defs>
+    <radialGradient id="glow" cx="0.58" cy="0.4" r="0.8">
+      <stop offset="0" stop-color="#f8f0da"/>
+      <stop offset="0.55" stop-color="#efe2bf"/>
+      <stop offset="1" stop-color="#d3bc88"/>
+    </radialGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101b30"/>
+      <stop offset="0.3" stop-color="#22395f"/>
+      <stop offset="1" stop-color="#2c4a74"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8977a"/>
+      <stop offset="1" stop-color="#d9c89f"/>
+    </linearGradient>
+    <linearGradient id="lamplight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5d27a" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#f5d27a" stop-opacity="0.15"/>
+    </linearGradient>
+    <pattern id="seigaiha" width="24" height="12" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="#9a2b23" stroke-width="1.6">
+        <circle cx="12" cy="12" r="11"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>
+        <circle cx="0" cy="6" r="11"/><circle cx="0" cy="6" r="7"/><circle cx="0" cy="6" r="3"/>
+        <circle cx="24" cy="6" r="11"/><circle cx="24" cy="6" r="7"/><circle cx="24" cy="6" r="3"/>
+      </g>
+    </pattern>
+    <clipPath id="pic"><rect x="0" y="0" width="512" height="512" rx="22"/></clipPath>
+    <clipPath id="screenclip"><rect x="204" y="60" width="262" height="306"/></clipPath>
+  </defs>
+
+  <!-- paper margin, as on a print -->
+  <rect x="8" y="8" width="496" height="496" rx="44" fill="#f1e4c4"/>
+
+  <g transform="translate(28 28) scale(0.890625)">
+    <g clip-path="url(#pic)" stroke="#1b1a1c" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="0" y="0" width="512" height="512" fill="url(#night)" stroke="none"/>
+
+      <g transform="translate(0 26)">
+      <!-- the screen, with a projected scene: a traveller in a kasa crossing a hill -->
+      <rect x="204" y="60" width="262" height="306" fill="url(#glow)" stroke="none"/>
+      <g clip-path="url(#screenclip)" stroke="none">
+        <path d="M204 300 Q300 250 380 270 Q430 282 466 262 V366 H204 Z" fill="url(#hill)"/>
+        <g fill="#8c7b5f">
+          <path d="M386 250 L408 238 L430 250 Z"/>
+          <path d="M398 250 L418 250 L422 286 L414 286 L410 270 L404 286 L396 286 Z"/>
+          <path d="M418 258 L432 286 L428 288 L414 262 Z"/>
+        </g>
+      </g>
+      <rect x="204" y="60" width="262" height="306" fill="none" stroke-width="9"/>
+
+      <!-- stage floor -->
+      <path d="M0 402 H512 V512 H0 Z" fill="#1b1a1c" stroke="none"/>
+
+      <g transform="translate(40 450) scale(1.12) translate(-40 -450)">
+      <!-- frock-coated torso, turned on the diagonal -->
+      <path d="M94 344 L102 240 Q108 206 150 198 L196 198 Q224 204 232 234 L244 344 Z" fill="#1b1a1c" stroke-width="5"/>
+      <path d="M148 202 L168 272 L190 202" fill="none" stroke="#3d5478" stroke-width="4"/>
+      <path d="M156 198 L168 254 L182 198 Z" fill="#f1e4c4" stroke-width="3"/>
+      <path d="M159 205 L168 211 L178 205 L178 217 L168 212 L159 217 Z" fill="#1b1a1c" stroke-width="2"/>
+      <path d="M160 180 L160 201 L182 201 L186 182 Z" fill="#f1e4c4" stroke-width="4"/>
+
+      <!-- head in profile, turned to the screen -->
+      <path d="M160 186 Q148 160 152 134 Q160 108 190 108 Q204 112 206 128 L209 140 Q214 148 220 157 Q216 161 211 161 L213 167 L209 170 L211 175 Q208 184 200 188 Q190 192 176 190 Z" fill="#f1e4c4" stroke-width="4"/>
+      <path d="M148 162 Q138 112 180 102 Q208 100 212 124 Q200 116 186 120 Q176 126 173 140 L170 156 Q162 170 148 162 Z" fill="#1b1a1c" stroke-width="3"/>
+      <path d="M172 150 Q164 154 167 164 Q173 168 176 160" fill="none" stroke-width="3"/>
+      <path d="M193 131 Q199 128 205 131" fill="none" stroke-width="3"/>
+      <path d="M196 140 L203 140" fill="none" stroke-width="3"/>
+
+      <!-- raised arm presenting the picture -->
+      <path d="M198 214 L282 156 L300 180 L224 248 Z" fill="#1b1a1c" stroke-width="5"/>
+      <path d="M280 152 L294 146 L310 168 L300 180 Z" fill="#f1e4c4" stroke-width="3"/>
+      <g transform="translate(300 160) rotate(-36)">
+        <path d="M14 -10 Q20 -24 32 -26 Q37 -24 33 -18 Q27 -14 25 -9 Z" fill="#f1e4c4" stroke-width="3"/>
+        <path d="M0 -10 L46 -10 Q57 -7 55 0 Q53 7 44 8 L0 11 Z" fill="#f1e4c4" stroke-width="3"/>
+        <path d="M32 -3 L52 -3 M32 3 L49 3" fill="none" stroke-width="2"/>
+      </g>
+
+      <!-- desk under its cloth -->
+      <path d="M62 328 L250 328 L260 352 L52 352 Z" fill="#d4513b" stroke-width="5"/>
+      <path d="M52 352 L260 352 L266 450 Q250 442 236 450 Q220 442 204 450 Q188 442 172 450 Q156 442 140 450 Q124 442 108 450 Q92 442 76 450 Q62 442 46 450 Z" fill="#b8352a" stroke="none"/>
+      <path d="M52 352 L260 352 L266 450 Q250 442 236 450 Q220 442 204 450 Q188 442 172 450 Q156 442 140 450 Q124 442 108 450 Q92 442 76 450 Q62 442 46 450 Z" fill="url(#seigaiha)" stroke-width="5"/>
+
+      <!-- lamplight falling on the desk and the script -->
+      <path d="M70 298 L114 298 L170 346 L64 346 Z" fill="url(#lamplight)" stroke="none"/>
+
+      <!-- the script: a stitched book open on the desk, text in vertical columns -->
+      <path d="M108 344 L148 332 L188 344 L148 350 Z" fill="#f1e4c4" stroke-width="3"/>
+      <path d="M148 332 L148 350" fill="none" stroke-width="2.5"/>
+      <path d="M122 342 L124 338 M130 340 L132 335 M138 338 L140 334 M158 338 L160 342 M166 340 L168 344 M174 342 L176 346" fill="none" stroke-width="2"/>
+      <path d="M184 334 Q198 326 214 334 L210 344 L190 346 Z" fill="#f1e4c4" stroke-width="3"/>
+
+      <!-- reading lamp -->
+      <path d="M78 338 L104 338 L98 328 L84 328 Z" fill="#1b1a1c" stroke-width="3"/>
+      <path d="M91 328 L91 294" fill="none" stroke-width="5"/>
+      <path d="M62 298 Q64 262 92 260 Q120 262 122 298 Z" fill="#e8b64a" stroke-width="4"/>
+      </g>
+      </g>
+
+      <!-- title cartouche: 弁士, read top to bottom -->
+      <rect x="30" y="30" width="72" height="140" rx="3" fill="#b8352a" stroke-width="4"/>
+      <rect x="35" y="35" width="62" height="130" rx="1" fill="none" stroke="#f1e4c4" stroke-width="1.5"/>
+      <path fill="#f1e4c4" stroke="none" d="M77.14 52.6Q74.51 49.46 71.32 46.94L71.82 46.5Q77.09 47.39 80.45 49.21Q83.81 51.03 85.32 53.16Q86.83 55.29 86.83 57.25Q86.83 58.7 86.05 59.63Q85.26 60.55 84.03 60.55Q83.08 60.55 81.96 59.94Q80.95 57.25 78.43 54.11Q68.18 56.58 48.64 60.22Q48.02 61.28 46.96 61.45L44.5 53.83Q47.41 53.83 52 53.66L54.46 53.61L55.19 51.98Q56.31 49.35 57.21 46.33Q58.1 43.3 58.38 41.01L67.96 43.92Q67.57 45.1 65.83 45.04Q62.92 49.02 58.05 53.44Q62.42 53.27 67.23 53.05Q72.05 52.82 77.14 52.6ZM50.26 71.92Q46.29 71.98 41.86 72.7L40.46 69.85Q43.54 70.18 47.91 70.3H55.36V64.58Q55.36 61.39 55.08 59.66Q59.5 60.66 61.21 61.25Q62.92 61.84 62.92 62.23Q62.92 62.4 62.72 62.54Q62.53 62.68 62.47 62.74L61.58 63.3V70.3H70.98Q70.98 63.58 70.31 59.15Q75.13 60.16 76.95 60.75Q78.77 61.34 78.77 61.78Q78.77 62.01 78.32 62.29L77.37 62.9V70.3H81.29L82.91 67.89Q83.25 67.44 83.72 66.77Q84.2 66.1 84.48 65.79Q84.76 65.48 84.98 65.48Q85.32 65.48 86.89 66.71Q88.46 67.94 89.83 69.29Q91.2 70.63 91.2 71.02Q90.98 71.92 89.69 71.92H77.37V78.92Q77.48 85.86 77.82 92.08Q77.42 92.75 75.66 93.51Q73.9 94.26 72.1 94.26Q71.32 94.26 70.87 93.93Q70.42 93.59 70.42 93.14Q70.65 90.01 70.79 86.98Q70.93 83.96 70.98 79.37V71.92H61.46Q60.9 79.76 56.79 85.53Q52.67 91.3 42.48 94.32L42.09 93.7Q49.26 89.84 52.11 84.35Q54.97 78.86 55.3 71.92Z"/>
+      <path fill="#f1e4c4" stroke="none" d="M79.33 147.15Q79.66 146.7 80.2 145.98Q80.73 145.25 81.06 144.91Q81.4 144.58 81.62 144.58Q81.96 144.58 83.67 145.89Q85.38 147.21 86.89 148.61Q88.4 150.01 88.4 150.4Q88.18 151.3 86.83 151.3H53.46Q49.48 151.35 45.06 152.08L43.6 149.28Q46.68 149.62 51.05 149.73H62.47V123.91H50.54Q46.57 123.97 42.14 124.7L40.69 121.84Q43.77 122.18 48.14 122.29H62.47V113.72Q62.47 106.66 61.74 102.24L71.38 103.42Q71.26 104.09 70.84 104.48Q70.42 104.87 69.36 105.04V122.29H80.11L81.96 119.77Q82.18 119.43 82.74 118.68Q83.3 117.92 83.64 117.56Q83.98 117.19 84.2 117.19Q84.54 117.19 86.22 118.51Q87.9 119.82 89.41 121.22Q90.92 122.62 90.92 123.02Q90.75 123.91 89.41 123.91H69.36V149.73H77.48Z"/>
+    </g>
+    <rect x="0" y="0" width="512" height="512" rx="22" fill="none" stroke="#1b1a1c" stroke-width="7"/>
+  </g>
+
+  <!-- outer keyline -->
+  <rect x="8" y="8" width="496" height="496" rx="44" fill="none" stroke="#1b1a1c" stroke-width="10"/>
+</svg>
